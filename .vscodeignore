@@ -6,7 +6,8 @@ generate.py
 CLAUDE.md
 src/**
 images/samples/
-token-colors.json
+vscode/*.js
+vscode/token-colors.json
 *.vsix
 node_modules/**
 package-lock.json

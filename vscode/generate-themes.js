@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Generate all VSCode color themes and refresh package.json theme manifest.
 // Run fetch-upstream.js and extract-colors.js first, then:
-// Usage: node src/generate-themes.js  (or: npm run generate)
+// Usage: node vscode/generate-themes.js  (or: npm run generate)
 
 import fs from 'fs';
 import path from 'path';
-import { themeFiles, repoRoot, themeMetadata, themesDir } from './constants.js';
-import { resolveAllThemes } from './extract-colors.js';
+import { themeFiles, repoRoot, themeMetadata, vscodeThemesDir } from '../src/constants.js';
+import { resolveAllThemes } from '../src/extract-colors.js';
 import { buildTheme } from './build-theme.js';
 
 function updatePackageJson(themesManifest) {
@@ -19,15 +19,15 @@ function updatePackageJson(themesManifest) {
 }
 
 function main() {
-  fs.mkdirSync(themesDir, { recursive: true });
+  fs.mkdirSync(vscodeThemesDir, { recursive: true });
 
   console.log('Loading upstream themes...');
   const resolvedThemes = resolveAllThemes();
 
   // Clear stale generated theme files
-  for (const fname of fs.readdirSync(themesDir)) {
+  for (const fname of fs.readdirSync(vscodeThemesDir)) {
     if (fname.endsWith('.json')) {
-      fs.unlinkSync(path.join(themesDir, fname));
+      fs.unlinkSync(path.join(vscodeThemesDir, fname));
       console.log(`  Removed stale: ${fname}`);
     }
   }
@@ -46,7 +46,7 @@ function main() {
     themesManifest.push({
       label: metadata.displayName,
       uiTheme: metadata.uiTheme,
-      path: `./themes/${filename}`,
+      path: `./vscode/themes/${filename}`,
     });
   }
 
