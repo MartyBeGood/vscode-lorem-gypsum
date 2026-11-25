@@ -5,7 +5,7 @@
     "test": "node --test test/*.test.js test/*/*.test.js",
     "fetch-upstream": "node src/fetch-upstream.js",
     "extract-colors": "node src/extract-colors.js",
-    "generate": "node vscode/generate-themes.js",
+    "generate": "node vscode/generate-themes.js && node zed/generate-themes.js",
     "prebuild": "npm run fetch-upstream && npm run extract-colors && npm run generate",
     "build": "vsce package",
     "marketplace:publish": "npm run build && vsce publish"

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { themeFiles, themeMetadata, repoRoot, upstreamDir, palettesDir, vscodeThemesDir, vsCodeThemesBase, alabasterThemeBase } from '../src/constants.js';
+import { themeFiles, themeMetadata, repoRoot, upstreamDir, palettesDir, vscodeThemesDir, zedThemesDir, vsCodeThemesBase, alabasterThemeBase } from '../src/constants.js';
 
 const validUiThemes = new Set(['vs', 'vs-dark', 'hc-black', 'hc-light']);
 const validTypes = new Set(['dark', 'light', 'hc']);
@@ -67,7 +67,7 @@ test('vs-dark uiTheme entries have type dark', () => {
 });
 
 test('directory paths are absolute', () => {
-  for (const dir of [repoRoot, upstreamDir, palettesDir, vscodeThemesDir]) {
+  for (const dir of [repoRoot, upstreamDir, palettesDir, vscodeThemesDir, zedThemesDir]) {
     assert.ok(dir.startsWith('/'), `${dir} should be an absolute path`);
   }
 });
