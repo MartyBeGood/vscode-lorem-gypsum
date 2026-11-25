@@ -1,3 +1,4 @@
 upstream-themes/*.json
 node_modules/
 palettes/
+dist/vscode/

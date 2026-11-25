@@ -1,10 +1,11 @@
 import { describe, test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { buildTheme, normalizeHex } from '../../zed/build-theme.js';
-import { buildThemeFamily, zedThemePath } from '../../zed/generate-themes.js';
+import path from 'node:path';
+import { buildTheme, normalizeHex } from '../../src/zed/build-theme.js';
+import { buildThemeFamily, writeExtension, zedThemePath } from '../../src/zed/generate-themes.js';
 import { resolveAllThemes, extractPaletteForTheme } from '../../src/extract-colors.js';
-import { themeFiles, themeMetadata } from '../../src/constants.js';
+import { themeFiles, themeMetadata, repoRoot, zedDistDir } from '../../src/constants.js';
 
 const resolvedThemes = resolveAllThemes();
 const hexColor = /^#[0-9A-F]{6}([0-9A-F]{2})?$/;
@@ -102,6 +103,24 @@ describe('buildThemeFamily', () => {
     assert.deepEqual(
       family.themes.map((t) => t.name),
       themeFiles.map((f) => themeMetadata[f].displayName)
+    );
+  });
+});
+
+describe('writeExtension', () => {
+  before(() => writeExtension());
+
+  test('copies extension.toml into dist/zed', () => {
+    assert.equal(
+      fs.readFileSync(path.join(zedDistDir, 'extension.toml'), 'utf-8'),
+      fs.readFileSync(path.join(repoRoot, 'src', 'zed', 'extension.toml'), 'utf-8')
+    );
+  });
+
+  test('puts the license inside dist/zed, where the Zed registry looks for it', () => {
+    assert.equal(
+      fs.readFileSync(path.join(zedDistDir, 'LICENSE.txt'), 'utf-8'),
+      fs.readFileSync(path.join(repoRoot, 'LICENSE.txt'), 'utf-8')
     );
   });
 });

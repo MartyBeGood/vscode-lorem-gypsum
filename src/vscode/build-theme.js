@@ -2,11 +2,11 @@
 
 import fs from 'fs';
 import path from 'path';
-import { repoRoot, vscodeThemesDir, themeMetadata } from '../src/constants.js';
-import { extractPaletteForTheme } from '../src/extract-colors.js';
-import { loadJsonWithComments } from '../src/parse-jsonc.js';
+import { repoRoot, vscodeThemesDir, themeMetadata } from '../constants.js';
+import { extractPaletteForTheme } from '../extract-colors.js';
+import { loadJsonWithComments } from '../parse-jsonc.js';
 
-const tokenColorsTemplate = loadJsonWithComments(path.join(repoRoot, 'vscode', 'token-colors.json'));
+const tokenColorsTemplate = loadJsonWithComments(path.join(repoRoot, 'src', 'vscode', 'token-colors.json'));
 
 export function buildTheme(sourceFilename, displayName, resolvedThemes) {
   const metadata = themeMetadata[sourceFilename];
@@ -34,6 +34,7 @@ export function buildTheme(sourceFilename, displayName, resolvedThemes) {
     semanticHighlighting: false,
   };
 
+  fs.mkdirSync(vscodeThemesDir, { recursive: true });
   const outPath = path.join(vscodeThemesDir, sourceFilename);
   fs.writeFileSync(outPath, JSON.stringify(theme, null, 2) + '\n', 'utf-8');
 

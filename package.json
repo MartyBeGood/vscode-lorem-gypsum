@@ -5,10 +5,10 @@
     "test": "node --test test/*.test.js test/*/*.test.js",
     "fetch-upstream": "node src/fetch-upstream.js",
     "extract-colors": "node src/extract-colors.js",
-    "generate": "node vscode/generate-themes.js && node zed/generate-themes.js",
+    "generate": "node src/vscode/generate-themes.js && node src/zed/generate-themes.js",
     "prebuild": "npm run fetch-upstream && npm run extract-colors && npm run generate",
-    "build": "vsce package",
-    "marketplace:publish": "npm run build && vsce publish"
+    "build": "cd dist/vscode && vsce package",
+    "marketplace:publish": "npm run build && cd dist/vscode && vsce publish"
   },
   "displayName": "Lorem Gypsum",
   "description": "Default UI, Alabaster syntax, some tweaks to harmonize the two.",
@@ -39,60 +39,6 @@
     "syntax",
     "focus"
   ],
-  "contributes": {
-    "themes": [
-      {
-        "label": "Lorem Gypsum Dark (Visual Studio)",
-        "uiTheme": "vs-dark",
-        "path": "./vscode/themes/dark_vs.json"
-      },
-      {
-        "label": "Lorem Gypsum Light (Visual Studio)",
-        "uiTheme": "vs",
-        "path": "./vscode/themes/light_vs.json"
-      },
-      {
-        "label": "Lorem Gypsum High Contrast",
-        "uiTheme": "hc-black",
-        "path": "./vscode/themes/hc_black.json"
-      },
-      {
-        "label": "Lorem Gypsum High Contrast Light",
-        "uiTheme": "hc-light",
-        "path": "./vscode/themes/hc_light.json"
-      },
-      {
-        "label": "Lorem Gypsum Dark+",
-        "uiTheme": "vs-dark",
-        "path": "./vscode/themes/dark_plus.json"
-      },
-      {
-        "label": "Lorem Gypsum Light+",
-        "uiTheme": "vs",
-        "path": "./vscode/themes/light_plus.json"
-      },
-      {
-        "label": "Lorem Gypsum Dark Modern",
-        "uiTheme": "vs-dark",
-        "path": "./vscode/themes/dark_modern.json"
-      },
-      {
-        "label": "Lorem Gypsum Light Modern",
-        "uiTheme": "vs",
-        "path": "./vscode/themes/light_modern.json"
-      },
-      {
-        "label": "Lorem Gypsum 2026 Dark",
-        "uiTheme": "vs-dark",
-        "path": "./vscode/themes/2026-dark.json"
-      },
-      {
-        "label": "Lorem Gypsum 2026 Light",
-        "uiTheme": "vs",
-        "path": "./vscode/themes/2026-light.json"
-      }
-    ]
-  },
   "devDependencies": {
     "@vscode/vsce": "^3.7.1"
   }

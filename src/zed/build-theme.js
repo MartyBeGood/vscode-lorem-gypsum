@@ -4,8 +4,8 @@
 // Zed fills any key a theme leaves out from its own default theme (One Dark / One Light), syntax
 // included, so every UI key and every syntax capture is set explicitly here.
 
-import { themeMetadata } from '../src/constants.js';
-import { extractPaletteForTheme } from '../src/extract-colors.js';
+import { themeMetadata } from '../constants.js';
+import { extractPaletteForTheme } from '../extract-colors.js';
 
 const kindByUiTheme = {
   'vs-dark': 'dark',

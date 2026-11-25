@@ -4,8 +4,10 @@ import path from 'path';
 export const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 export const upstreamDir = path.join(repoRoot, 'upstream-themes');
 export const palettesDir = path.join(repoRoot, 'palettes');
-export const vscodeThemesDir = path.join(repoRoot, 'vscode', 'themes');
-export const zedThemesDir = path.join(repoRoot, 'zed', 'themes');
+export const vscodeDistDir = path.join(repoRoot, 'dist', 'vscode');
+export const vscodeThemesDir = path.join(vscodeDistDir, 'themes');
+export const zedDistDir = path.join(repoRoot, 'dist', 'zed');
+export const zedThemesDir = path.join(zedDistDir, 'themes');
 
 export const vsCodeThemesBase =
   'https://raw.githubusercontent.com/microsoft/vscode/main/extensions/theme-defaults/themes';

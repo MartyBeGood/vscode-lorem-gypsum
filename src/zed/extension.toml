@@ -1,0 +1,7 @@
+id = "lorem-gypsum"
+name = "Lorem Gypsum"
+version = "1.0.0"
+schema_version = 1
+authors = ["Markus Nölle"]
+description = "Default VSCode UI, Alabaster syntax, some tweaks to harmonize the two."
+repository = "https://github.com/MartyBeGood/vscode-lorem-gypsum"
